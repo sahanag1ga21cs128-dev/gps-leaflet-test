@@ -18,29 +18,36 @@ function RecenterMap({ position }) {
   const map = useMap();
 
   useEffect(() => {
-    map.setView(position, 15);
+    map.setView(position, 12);
   }, [position, map]);
 
   return null;
 }
 
 export default function App() {
-  const [position, setPosition] = useState([20.5937, 78.9629]);
+  const [position, setPosition] = useState([34.0837, 74.7973]); // Srinagar
+const [gpsStatus, setGpsStatus] = useState("Connected");
+const [accuracy, setAccuracy] = useState("1.5 m");
+const [satellites, setSatellites] = useState(12);
+const [direction, setDirection] = useState("North-East");
+// TEMPORARILY DISABLE GPS
+// useEffect(() => {
+// }, []);
 
-  useEffect(() => {
-    navigator.geolocation.watchPosition(
-      (pos) => {
-        setPosition([
-          pos.coords.latitude,
-          pos.coords.longitude,
-        ]);
-      },
-      (err) => console.log(err),
-      {
-        enableHighAccuracy: true,
-      }
-    );
-  }, []);
+  // useEffect(() => {
+  //   navigator.geolocation.watchPosition(
+  //     (pos) => {
+  //       setPosition([
+  //         pos.coords.latitude,
+  //         pos.coords.longitude,
+  //       ]);
+  //     },
+  //     (err) => console.log(err),
+  //     {
+  //       enableHighAccuracy: true,
+  //     }
+  //   );
+  // }, []);
 
   return (
   <div
@@ -57,30 +64,52 @@ export default function App() {
     right: "10px",
     zIndex: 1000,
     background: "white",
-    padding: "10px",
+    padding: "12px",
     border: "2px solid black",
-    borderRadius: "5px",
-    fontWeight: "bold"
+    borderRadius: "8px",
+    fontWeight: "bold",
+    minWidth: "250px",
+    lineHeight: "1.8"
   }}
 >
-  Latitude: {position[0].toFixed(6)}
-  <br />
-  Longitude: {position[1].toFixed(6)}
-</div>  <MapContainer
+  <div>Latitude : {position[0].toFixed(6)}</div>
+  <div>Longitude : {position[1].toFixed(6)}</div>
+  <div>Direction : {direction}</div>
+  <div>Satellites : {satellites}</div>
+  <div>GPS Accuracy : {accuracy}</div>
+  <div>GPS Status : {gpsStatus}</div>
+</div>
+  <MapContainer
         center={position}
-        zoom={15}
+        zoom={12}
         style={{ height: "100%", width: "100%" }}
       >
         <TileLayer
-          url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-        />
+          
+  url="/tiles/{z}/{x}/{y}.png"
+  maxZoom={16}
+/>
+        
 
         <Marker position={position}>
-          <Popup>
-            Latitude: {position[0]}
-            <br />
-            Longitude: {position[1]}
-          </Popup>
+          
+            <Popup>
+  <b>Current GPS Position</b>
+
+  <br /><br />
+
+  Latitude : {position[0].toFixed(6)}
+  <br />
+  Longitude : {position[1].toFixed(6)}
+  <br />
+  Direction : {direction}
+  <br />
+  Satellites : {satellites}
+  <br />
+  GPS Accuracy : {accuracy}
+  <br />
+  GPS Status : {gpsStatus}
+</Popup>
         </Marker>
 
         <RecenterMap position={position} />
